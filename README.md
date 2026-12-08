@@ -10,6 +10,12 @@ A topologia deste lab e:
 - 3 `nodemanagers`
 - 1 `historyserver`
 
+## Por onde começar
+
+1. Suba o ambiente com `docker compose up -d`.
+2. Na [validação rápida](#validacao-rapida), confira se o HDFS registrou três DataNodes e o YARN registrou três NodeManagers.
+3. Grave e leia um arquivo seguindo o [teste no HDFS](#exemplo-de-teste-no-hdfs). Depois, rode um [job MapReduce](#exemplo-de-teste-do-mapreduce) para acompanhar o processamento no YARN.
+
 ## Topologia visual
 
 ```text
@@ -104,31 +110,31 @@ Em resumo:
 No diretorio do projeto, execute:
 
 ```powershell
-docker compose -f .\docker-compose.yaml up -d
+docker compose -f docker-compose.yaml up -d
 ```
 
 Para acompanhar os logs:
 
 ```powershell
-docker compose -f .\docker-compose.yaml logs -f
+docker compose -f docker-compose.yaml logs -f
 ```
 
 Para parar os containers:
 
 ```powershell
-docker compose -f .\docker-compose.yaml stop
+docker compose -f docker-compose.yaml stop
 ```
 
 Para remover os containers da stack:
 
 ```powershell
-docker compose -f .\docker-compose.yaml down
+docker compose -f docker-compose.yaml down
 ```
 
 Para remover tambem os volumes persistidos:
 
 ```powershell
-docker compose -f .\docker-compose.yaml down -v
+docker compose -f docker-compose.yaml down -v
 ```
 
 ## Como acessar
@@ -136,7 +142,7 @@ docker compose -f .\docker-compose.yaml down -v
 Depois que os containers estiverem inicializados, os servicos ficam disponiveis nestes enderecos:
 
 - NameNode UI: http://localhost:9870
-- HDFS RPC / `fs.defaultFS`: `hdfs://localhost:9000`
+- Porta RPC do NameNode no host: `localhost:9000`. Dentro da rede Docker, o `fs.defaultFS` configurado é `hdfs://namenode:9000`.
 - DataNode 1 UI: http://localhost:9864
 - DataNode 2 UI: http://localhost:9865
 - DataNode 3 UI: http://localhost:9866
@@ -226,7 +232,7 @@ Exemplos:
 Depois da alteracao, recrie os containers:
 
 ```powershell
-docker compose -f .\docker-compose.yaml up -d
+docker compose -f docker-compose.yaml up -d
 ```
 
 Observacao importante:
@@ -251,7 +257,7 @@ Isso significa que reiniciar os containers normalmente nao apaga os dados. Se vo
 Verificar se todos os containers subiram:
 
 ```powershell
-docker compose -f .\docker-compose.yaml ps
+docker compose -f docker-compose.yaml ps
 ```
 
 Verificar os 3 DataNodes registrados no HDFS:
@@ -443,7 +449,7 @@ Depois de confirmar que `/input/teste.txt` existe no HDFS, voce pode executar um
 1. Verifique se os containers estao ativos:
 
 ```powershell
-docker compose -f .\docker-compose.yaml ps
+docker compose -f docker-compose.yaml ps
 ```
 
 2. Confirme que o arquivo de entrada existe no HDFS:
@@ -518,7 +524,7 @@ Se algum servico nao subir:
 
 - confirme que o Docker Desktop esta rodando
 - verifique se as portas publicadas nao estao em uso
-- veja os logs com `docker compose -f .\docker-compose.yaml logs -f`
+- veja os logs com `docker compose -f docker-compose.yaml logs -f`
 
 Se o `wordcount` falhar com `Input path does not exist: hdfs://namenode:9000/input`:
 
@@ -551,13 +557,13 @@ Solucao conceitual para acesso externo via navegador:
 Se voce estiver migrando de uma versao anterior deste lab com apenas 1 DataNode:
 
 - metadados antigos podem manter o NameNode em `safe mode` ou causar erro de recuperacao no `ResourceManager`
-- para recomecar limpo com a nova topologia, use `docker compose -f .\docker-compose.yaml down -v` e depois `docker compose -f .\docker-compose.yaml up -d`
+- para recomecar limpo com a nova topologia, use `docker compose -f docker-compose.yaml down -v` e depois `docker compose -f docker-compose.yaml up -d`
 
 Se quiser recriar tudo do zero:
 
 ```powershell
-docker compose -f .\docker-compose.yaml down -v
-docker compose -f .\docker-compose.yaml up -d
+docker compose -f docker-compose.yaml down -v
+docker compose -f docker-compose.yaml up -d
 ```
 
 ## Fontes oficiais
